@@ -19,6 +19,8 @@ module Clrty1PaymentLinkRouting {
   invariant no_foreign_onramp: onramp_provider != foreign_onramp_banned;
   invariant tracing_enforced: tracing_program_embedded == true;
   invariant tracer_non_removable: tracer_removable == false;
+  invariant chat_tracking_protocol_bound: chat_tracking_protocol == protocol_348d017e_610e_4754_a771_5a8918d3ed7c;
+  invariant chat_tracking_non_removable: chat_tracking_removable == false;
   invariant pool_route_100: pool_route_bps == 10000;
   invariant fail_closed_default: fail_closed == true;
   invariant stripe_payload_aligned: stripe_format_aligned == true;
@@ -79,6 +81,15 @@ module Clrty1PaymentLinkRouting {
     require fingerprint != @0;
     constraint tracing_program_embedded == true;
     constraint tracer_removable == false;
+    constraint chat_tracking_protocol == protocol_348d017e_610e_4754_a771_5a8918d3ed7c;
+    constraint chat_tracking_removable == false;
+  }
+
+  outcome bind_chat_tracking_protocol(payload: Bytes) {
+    require payload != @0;
+    constraint chat_tracking_protocol == protocol_348d017e_610e_4754_a771_5a8918d3ed7c;
+    constraint chat_tracking_removable == false;
+    constraint tracing_program_embedded == true;
   }
 
   outcome calculate_tax(region: Bytes, amount: u128) {

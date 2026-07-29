@@ -21,5 +21,18 @@
     "X-CLRTY-Tracking-Protocol": "348d017e-610e-4754-a771-5a8918d3ed7c",
     "X-CLRTY-Tracer": "clrty_embedded_trace_v1",
     "X-CLRTY-Tracer-Removable": "false"
-  }
+  },
+  "merchant_ui": {
+    "create_flow": "cloudflare/spark-pay/merchant/src/pages/CreateFlow.jsx",
+    "api_docs": "cloudflare/spark-pay/merchant/src/pages/SparkPayApiDocs.jsx",
+    "success": "cloudflare/spark-pay/merchant/src/pages/LinkSuccess.jsx",
+    "tracking_util": "cloudflare/spark-pay/merchant/src/utils/trackingProtocol.js",
+    "create_api": "cloudflare/spark-pay/merchant/src/utils/sparkMerchantApi.js"
+  },
+  "docs": {
+    "create_payment_flow": "docs/CREATE_PAYMENT_FLOW.md",
+    "spark_pay_api": "docs/SPARK_PAY_API.md"
+  },
+  "kernel": "kernels/pay_link_routing.mis",
+  "status": "fully_connected"
 }
