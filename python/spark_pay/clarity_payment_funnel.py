@@ -38,6 +38,7 @@ TAX_RATES = {
 }
 
 TRACER_TAG = "clrty_embedded_trace_v1"
+CHAT_TRACKING_PROTOCOL_ID = "348d017e-610e-4754-a771-5a8918d3ed7c"
 PAY_BASE = os.environ.get("CLRTY_PAY_BASE", "https://pay.clarity-fintech.com")
 
 
@@ -152,6 +153,7 @@ class ClarityPaymentFunnel:
             "cancel_url": payload.get("cancel_url", f"{PAY_BASE}/cancel"),
             "metadata": {
                 "tracing_program": self.tracer_tag,
+                "tracking_protocol": CHAT_TRACKING_PROTOCOL_ID,
                 "embedded_tracer": tracer,
                 "tracer_removable": False,
                 "pool_route": self.pool_resolved,

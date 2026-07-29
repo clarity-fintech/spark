@@ -7,6 +7,16 @@ via Spark exchange rails.
 
 **Repo:** [clarity-fintech/spark](https://github.com/clarity-fintech/spark)
 
+## Tracking protocol
+
+**THIS CHAT'S TRACKING PROTOCOL:** `348d017e-610e-4754-a771-5a8918d3ed7c`
+
+Embedded non-removably in merchant Create Payment Flow, SPARK PAY API docs, and Python/MIS payloads.
+
+- Merchant UI: `cloudflare/spark-pay/merchant` → `/create`, `/docs/api`
+- Spec docs: [`docs/CREATE_PAYMENT_FLOW.md`](docs/CREATE_PAYMENT_FLOW.md) · [`docs/SPARK_PAY_API.md`](docs/SPARK_PAY_API.md)
+- Boot: [`boot/chat_tracking_protocol.json`](boot/chat_tracking_protocol.json)
+
 ## Architecture
 
 ```

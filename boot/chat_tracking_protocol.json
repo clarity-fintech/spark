@@ -1,0 +1,25 @@
+{
+  "schema": "clrty.spark.chat_tracking_protocol/v1",
+  "id": "348d017e-610e-4754-a771-5a8918d3ed7c",
+  "label": "THIS CHATS TRACKING PROTOCOL",
+  "tracing_program": "clrty_embedded_trace_v1",
+  "removable": false,
+  "settlement_chain_id": 1202,
+  "settlement_network": "clrty-1",
+  "surfaces": [
+    "merchant_create_payment_flow",
+    "spark_pay_api_docs",
+    "python_funnel",
+    "mis_kernels"
+  ],
+  "merchant_routes": {
+    "create": "/create",
+    "success": "/create/success",
+    "api_docs": "/docs/api"
+  },
+  "headers": {
+    "X-CLRTY-Tracking-Protocol": "348d017e-610e-4754-a771-5a8918d3ed7c",
+    "X-CLRTY-Tracer": "clrty_embedded_trace_v1",
+    "X-CLRTY-Tracer-Removable": "false"
+  }
+}
