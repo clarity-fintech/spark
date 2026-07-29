@@ -81,7 +81,12 @@ class TestTerminalPayCompletedFlow(unittest.TestCase):
 
 class TestMisModulesPresent(unittest.TestCase):
     def test_modules_exist(self):
-        base = ROOT / "moniversive" / "payments" / "spark_mis"
+        candidates = [
+            ROOT / "moniversive" / "payments" / "spark_mis",
+            ROOT / "kernels" / "modules",
+        ]
+        base = next((p for p in candidates if p.exists()), None)
+        self.assertIsNotNone(base, "spark_mis modules directory missing")
         for name in ("payments.mis", "subscription.mis", "agent.mis", "commerce.mis"):
             self.assertTrue((base / name).exists(), name)
 
