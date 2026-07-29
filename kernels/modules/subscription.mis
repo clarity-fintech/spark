@@ -1,0 +1,24 @@
+// SPARK.mis module — subscription
+// Compile: bin/misc moniversive/payments/spark_mis/subscription.mis --check --compact-letters
+
+module SparkMisSubscription {
+
+  invariant letter_hash_bound: letter_hash_root != @0;
+  invariant deep_root_moniversive: deep_root == moniversive;
+  invariant settlement_chain: chain_id == 1202;
+  invariant chat_tracking_bound: chat_tracking_protocol == protocol_348d017e_610e_4754_a771_5a8918d3ed7c;
+  invariant pool_route_100: pool_route_bps == 10000;
+
+  outcome create_authority(limit: u128, frequency: Bytes) {
+    require limit > 0;
+    require frequency != @0;
+    constraint subscription_authority_live == true;
+  }
+
+  outcome charge(customer: Bytes, amount: u128) {
+    require customer != @0;
+    require amount > 0;
+    constraint pool_route_bps == 10000;
+    constraint tracer_removable == false;
+  }
+}

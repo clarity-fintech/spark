@@ -7,15 +7,22 @@
   "settlement_chain_id": 1202,
   "settlement_network": "clrty-1",
   "surfaces": [
+    "clrty1_payments_docs",
     "merchant_create_payment_flow",
-    "spark_pay_api_docs",
+    "mis_kernels",
     "python_funnel",
-    "mis_kernels"
+    "spark_mis_docs",
+    "spark_mis_modules",
+    "spark_pay_api_docs",
+    "terminal_pay"
   ],
   "merchant_routes": {
     "create": "/create",
     "success": "/create/success",
-    "api_docs": "/docs/api"
+    "api_docs": "/docs/api",
+    "spark_mis": "/docs/spark.mis",
+    "payments_docs": "/docs/payments",
+    "terminal_pay": "/docs/terminal-pay"
   },
   "headers": {
     "X-CLRTY-Tracking-Protocol": "348d017e-610e-4754-a771-5a8918d3ed7c",

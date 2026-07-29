@@ -1,0 +1,23 @@
+// SPARK.mis module — agent payments
+// Compile: bin/misc moniversive/payments/spark_mis/agent.mis --check --compact-letters
+
+module SparkMisAgent {
+
+  invariant letter_hash_bound: letter_hash_root != @0;
+  invariant deep_root_moniversive: deep_root == moniversive;
+  invariant settlement_chain: chain_id == 1202;
+  invariant chat_tracking_bound: chat_tracking_protocol == protocol_348d017e_610e_4754_a771_5a8918d3ed7c;
+
+  outcome authorize_agent(name: Bytes, limit: u128) {
+    require name != @0;
+    require limit > 0;
+    constraint agent_permissions_bound == true;
+  }
+
+  outcome execute_purchase(agent: Bytes, amount: u128) {
+    require agent != @0;
+    require amount > 0;
+    constraint tracer_removable == false;
+    constraint pool_route_bps == 10000;
+  }
+}

@@ -1,0 +1,21 @@
+// SPARK.mis module — merchant checkout / commerce
+// Compile: bin/misc moniversive/payments/spark_mis/commerce.mis --check --compact-letters
+
+module SparkMisCommerce {
+
+  invariant letter_hash_bound: letter_hash_root != @0;
+  invariant deep_root_moniversive: deep_root == moniversive;
+  invariant settlement_chain: chain_id == 1202;
+  invariant onramp_provider_is_spark: onramp_provider == clarity_spark;
+  invariant chat_tracking_bound: chat_tracking_protocol == protocol_348d017e_610e_4754_a771_5a8918d3ed7c;
+  invariant stripe_payload_aligned: stripe_format_aligned == true;
+  invariant pool_route_100: pool_route_bps == 10000;
+
+  outcome create_checkout(product: Bytes, price: u128) {
+    require product != @0;
+    require price >= 0;
+    constraint stripe_format_aligned == true;
+    constraint pool_route_bps == 10000;
+    constraint tracer_removable == false;
+  }
+}

@@ -104,3 +104,16 @@ When cloned beside / inside the CLRTY monorepo, `cross_route.py` links:
 ## License
 
 Proprietary — Clarity Fintech.
+
+## SPARK.mis Docs (nano menu)
+
+Merchant page: `/docs/spark.mis` · Terminal Pay · CLRTY-1 Payments · fee layers · MLX backlinks
+
+```bash
+# Terminal Pay — completed payment + traces
+PYTHONPATH=python python3 -m spark_pay.terminal send --to CLRTY_DEMO --amount 25 --asset USDC
+PYTHONPATH=python python3 -m unittest tests.test_terminal_pay_e2e -v
+```
+
+Modules: `kernels/modules/*.mis` · Docs: `docs/SPARK_MIS.md`
+

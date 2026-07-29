@@ -1,0 +1,30 @@
+// SPARK.mis module — payments (CLRTY-1)
+// Tracking protocol: 348d017e-610e-4754-a771-5a8918d3ed7c
+// Compile: bin/misc moniversive/payments/spark_mis/payments.mis --check --compact-letters
+
+module SparkMisPayments {
+
+  invariant letter_hash_bound: letter_hash_root != @0;
+  invariant deep_root_moniversive: deep_root == moniversive;
+  invariant settlement_chain: chain_id == 1202;
+  invariant settlement_network_clrty1: settlement_network == clrty_1;
+  invariant kernel_is_misc: compiler_kernel == misc;
+  invariant chat_tracking_bound: chat_tracking_protocol == protocol_348d017e_610e_4754_a771_5a8918d3ed7c;
+  invariant tracer_non_removable: tracer_removable == false;
+  invariant pool_route_100: pool_route_bps == 10000;
+  invariant onramp_provider_is_spark: onramp_provider == clarity_spark;
+
+  outcome pay_send(recipient: Bytes, amount: u128) {
+    require recipient != @0;
+    require amount > 0;
+    constraint settlement_network == clrty_1;
+    constraint pool_route_bps == 10000;
+    constraint chat_tracking_removable == false;
+  }
+
+  outcome settle(receipt: Bytes) {
+    require receipt != @0;
+    constraint chain_id == 1202;
+    constraint tracer_removable == false;
+  }
+}
