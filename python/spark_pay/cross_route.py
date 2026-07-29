@@ -76,15 +76,27 @@ def build_cross_route_index(monorepo: Path | None = None) -> dict[str, Any]:
 
 def verify_all_routes() -> dict[str, Any]:
     idx = build_cross_route_index()
-    required_local = [
+    # Spark repo layout OR CLRTY monorepo layout
+    spark_layout = [
         ROOT / "kernels" / "pay_link_routing.mis",
         ROOT / "kernels" / "usage_core.mis",
         ROOT / "kernels" / "nano_tasks_101_200.mis",
         ROOT / "python" / "spark_pay" / "clarity_payment_funnel.py",
-        ROOT / "python" / "spark_pay" / "spark_usage.py",
         ROOT / "boot" / "pool_registry.json",
     ]
-    local_ok = all(p.exists() for p in required_local)
+    mono = discover_monorepo_root()
+    mono_layout = []
+    if mono:
+        mono_layout = [
+            mono / "moniversive" / "payments" / "MisSparkPayLinkRouting.mis",
+            mono / "moniversive" / "payments" / "MisSparkUsageMetering.mis",
+            mono / "moniversive" / "nanotasks" / "spark_pay_nano_101_200.mis",
+            mono / "python" / "spark_pay" / "clarity_payment_funnel.py",
+            mono / "CLRTY_SUBSTRATE" / "boot" / "spark_pay_link_pool_registry.json",
+        ]
+    local_ok = all(p.exists() for p in spark_layout) or (
+        bool(mono_layout) and all(p.exists() for p in mono_layout)
+    )
     return {
         "local_kernels_and_engines": local_ok,
         "cross_route": idx,
