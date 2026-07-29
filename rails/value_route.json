@@ -1,0 +1,45 @@
+{
+  "schema": "clrty.spark.rails/v1",
+  "updated_at": "2026-07-29T20:00:00Z",
+  "policy": "route_100pct_value_into_clrty_main_pool",
+  "settlement_chain": {
+    "id": "clrty-1",
+    "numeric_chain_id": 1202,
+    "sink": "treasury:clrty-1",
+    "genesis_label": "0xCLRTY1PoolCoreGenesis9982",
+    "safe_treasury": "0x91ba6194e3d48017f1fC002407ebF8796Ec72f8f"
+  },
+  "payment_types": {
+    "one_time": {
+      "engine": "spark_exchange",
+      "fail_closed": true,
+      "stripe_object": "payment_link"
+    },
+    "subscription": {
+      "engine": "spark_exchange",
+      "fail_closed": true,
+      "stripe_object": "subscription"
+    },
+    "private_link": {
+      "engine": "spark_exchange",
+      "fail_closed": true,
+      "single_use": true,
+      "stripe_object": "payment_link"
+    },
+    "metered": {
+      "engine": "spark_exchange_streaming",
+      "fail_closed": true,
+      "stripe_object": "invoice"
+    }
+  },
+  "exchange": {
+    "base": "https://exchange.clarity-fintech.com",
+    "data_source": "all_data_on_spark_from_exchange",
+    "pay_base": "https://pay.clarity-fintech.com"
+  },
+  "tracing": {
+    "program": "clrty_embedded_trace_v1",
+    "algorithm": "hmac_sha256",
+    "removable": false
+  }
+}

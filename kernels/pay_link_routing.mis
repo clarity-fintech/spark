@@ -1,0 +1,106 @@
+// Moniversive Invariant Static (MIS) — deep root
+// Kernel: CLRTY-1 Payment Link Routing (Spark exchange rails)
+// Spec: path.mis --check --compact-letters
+// Compile: bin/misc kernels/pay_link_routing.mis --check --compact-letters
+//
+// Routes subscriptions, one-time payments, and private pay links through
+// Spark exchange → CLRTY-1 settlement → main liquidity pool (fail-closed).
+
+module Clrty1PaymentLinkRouting {
+
+  invariant letter_hash_bound: letter_hash_root != @0;
+  invariant deep_root_moniversive: deep_root == moniversive;
+  invariant settlement_chain: chain_id == 1202;
+  invariant settlement_network_clrty1: settlement_network == clrty_1;
+  invariant kernel_is_misc: compiler_kernel == misc;
+  invariant kernel_id_clrty1_1202: kernel_id == clrty_1_1202;
+  invariant mode_atomic_liquidity: mode == atomic_liquidity;
+  invariant onramp_provider_is_spark: onramp_provider == clarity_spark;
+  invariant no_foreign_onramp: onramp_provider != foreign_onramp_banned;
+  invariant tracing_enforced: tracing_program_embedded == true;
+  invariant tracer_non_removable: tracer_removable == false;
+  invariant pool_route_100: pool_route_bps == 10000;
+  invariant fail_closed_default: fail_closed == true;
+  invariant stripe_payload_aligned: stripe_format_aligned == true;
+
+  // --- SUB_ROUTING: recurring → spark_exchange ---
+  invariant sub_routing_type_recurring: sub_routing_type == recurring;
+  invariant sub_routing_engine_spark: sub_routing_engine == spark_exchange;
+  invariant sub_fail_closed: sub_fail_closed == true;
+
+  // --- ONETIME_ROUTING: direct → spark_exchange ---
+  invariant onetime_routing_type_direct: onetime_routing_type == direct;
+  invariant onetime_routing_engine_spark: onetime_routing_engine == spark_exchange;
+  invariant onetime_fail_closed: onetime_fail_closed == true;
+
+  // --- PRIVATE_LINK_ROUTING ---
+  invariant private_link_single_use: private_link_single_use == true;
+  invariant private_link_hmac_locked: private_link_hmac_locked == true;
+
+  outcome assert_kernel_boot(cfg: Bytes) {
+    require cfg != @0;
+    constraint kernel_id == clrty_1_1202;
+    constraint mode == atomic_liquidity;
+    constraint chain_id == 1202;
+    constraint settlement_network == clrty_1;
+  }
+
+  outcome route_subscription(intent: Bytes, plan: Bytes) {
+    require intent != @0;
+    require plan != @0;
+    constraint sub_routing_type == recurring;
+    constraint sub_routing_engine == spark_exchange;
+    constraint sub_fail_closed == true;
+    constraint tracing_program_embedded == true;
+    constraint pool_route_bps == 10000;
+  }
+
+  outcome route_onetime(intent: Bytes, amount: u128) {
+    require intent != @0;
+    require amount > 0;
+    constraint onetime_routing_type == direct;
+    constraint onetime_routing_engine == spark_exchange;
+    constraint onetime_fail_closed == true;
+    constraint tracing_program_embedded == true;
+    constraint pool_route_bps == 10000;
+  }
+
+  outcome generate_private_link(token: Bytes, ttl: u64) {
+    require token != @0;
+    require ttl > 0;
+    constraint private_link_single_use == true;
+    constraint private_link_hmac_locked == true;
+    constraint tracer_removable == false;
+    constraint stripe_format_aligned == true;
+  }
+
+  outcome embed_tracer(payload: Bytes, fingerprint: Bytes) {
+    require payload != @0;
+    require fingerprint != @0;
+    constraint tracing_program_embedded == true;
+    constraint tracer_removable == false;
+  }
+
+  outcome calculate_tax(region: Bytes, amount: u128) {
+    require region != @0;
+    require amount >= 0;
+    constraint tax_matrix_loaded == true;
+    constraint stripe_format_aligned == true;
+  }
+
+  outcome settle_to_pool(receipt: Bytes, pool: Bytes) {
+    require receipt != @0;
+    require pool != @0;
+    constraint pool_route_bps == 10000;
+    constraint settlement_network == clrty_1;
+    constraint chain_id == 1202;
+    constraint onramp_provider == clarity_spark;
+  }
+
+  outcome refuse_foreign_rail(tag: Bytes) {
+    require tag != @0;
+    constraint tag != foreign_onramp_banned;
+    constraint onramp_provider == clarity_spark;
+    constraint fail_closed == true;
+  }
+}

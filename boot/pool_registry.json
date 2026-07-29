@@ -1,0 +1,38 @@
+{
+  "schema": "clrty.spark.pool_registry/v1",
+  "updated_at": "2026-07-29T20:00:00Z",
+  "settlement_network": "clrty-1",
+  "settlement_chain_id": 1202,
+  "genesis_label": "0xCLRTY1PoolCoreGenesis9982",
+  "main_pool": {
+    "label": "treasury:clrty-1",
+    "safe_treasury": "0x91ba6194e3d48017f1fC002407ebF8796Ec72f8f",
+    "share_bps": 10000,
+    "mode": "main_pool_100",
+    "bank_offramp_bps": 0
+  },
+  "aliases": {
+    "0xCLRTY1PoolCoreGenesis9982": "0x91ba6194e3d48017f1fC002407ebF8796Ec72f8f",
+    "treasury:clrty-1": "0x91ba6194e3d48017f1fC002407ebF8796Ec72f8f",
+    "clrty1_pool_core_genesis": "0x91ba6194e3d48017f1fC002407ebF8796Ec72f8f"
+  },
+  "routing_policy": "route_100pct_value_into_clrty_main_pool",
+  "rails": {
+    "spark_exchange": {
+      "provider": "clarity_spark",
+      "fail_closed": true,
+      "data_source": "exchange"
+    },
+    "stripe_format": {
+      "aligned": true,
+      "objects": ["payment_link", "invoice", "subscription", "checkout_session"]
+    }
+  },
+  "cross_route": {
+    "monorepo_value_route": "monetization-layers/payment_rails/value_route.json",
+    "monorepo_cross_route": "monetization-layers/surfaces/cross_route.json",
+    "monorepo_pool_boot": "CLRTY_SUBSTRATE/boot/clrty1_main_fee_pool_routing.json",
+    "clrty1_database": "clrty-1/database/schema.sql",
+    "spark_pay_links_table": "database/spark_pay_links.sql"
+  }
+}

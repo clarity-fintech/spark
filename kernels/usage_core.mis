@@ -1,0 +1,75 @@
+// ==========================================
+// KERNEL SPEC: CLRTY-1 Metered Billing Engine
+// ==========================================
+// Compile: bin/misc kernels/usage_core.mis --check --compact-letters
+// Target pool: treasury:clrty-1 (0x91ba6194e3d48017f1fC002407ebF8796Ec72f8f)
+// Genesis label: 0xCLRTY1PoolCoreGenesis9982
+
+module Clrty1MeteredBillingEngine {
+
+  invariant letter_hash_bound: letter_hash_root != @0;
+  invariant deep_root_moniversive: deep_root == moniversive;
+  invariant settlement_chain: chain_id == 1202;
+  invariant settlement_network_clrty1: settlement_network == clrty_1;
+  invariant kernel_is_misc: compiler_kernel == misc;
+  invariant kernel_mode_metered_atomic: kernel_mode == metered_atomic;
+  invariant target_pool_genesis: target_pool == clrty1_pool_core_genesis;
+  invariant metering_window_realtime: metering_window == realtime;
+  invariant tracing_enforced: tracing_program_embedded == true;
+  invariant hmac_mandatory: tracer_hmac_sha256 == true;
+  invariant fail_safe_cap: usage_fail_safe_cap == true;
+  invariant aggregation_sum: usage_aggregation == sum;
+  invariant unit_api_compute_second: usage_unit_type == api_compute_second;
+  invariant micro_settle_spark: hook_micro_settle == spark_exchange_streaming;
+  invariant pool_route_100: pool_route_bps == 10000;
+  invariant stripe_metered_aligned: stripe_metered_format == true;
+
+  outcome assert_metering_boot(cfg: Bytes) {
+    require cfg != @0;
+    constraint kernel_mode == metered_atomic;
+    constraint metering_window == realtime;
+    constraint chain_id == 1202;
+  }
+
+  outcome capture_usage_unit(event: Bytes, units: u128) {
+    require event != @0;
+    require units >= 0;
+    constraint usage_unit_type == api_compute_second;
+    constraint usage_aggregation == sum;
+  }
+
+  outcome aggregate_batch(batch: Bytes) {
+    require batch != @0;
+    constraint usage_aggregation == sum;
+    constraint usage_fail_safe_cap == true;
+  }
+
+  outcome draft_metered_invoice(customer: Bytes, total: u128) {
+    require customer != @0;
+    require total >= 0;
+    constraint stripe_metered_format == true;
+    constraint tracing_program_embedded == true;
+  }
+
+  outcome embed_meter_tracer(invoice: Bytes, sig: Bytes) {
+    require invoice != @0;
+    require sig != @0;
+    constraint tracer_hmac_sha256 == true;
+    constraint tracing_program_embedded == true;
+  }
+
+  outcome micro_settle_spark(invoice: Bytes) {
+    require invoice != @0;
+    constraint hook_micro_settle == spark_exchange_streaming;
+    constraint pool_route_bps == 10000;
+    constraint settlement_network == clrty_1;
+  }
+
+  outcome deposit_to_pool(receipt: Bytes, pool: Bytes) {
+    require receipt != @0;
+    require pool != @0;
+    constraint target_pool == clrty1_pool_core_genesis;
+    constraint pool_route_bps == 10000;
+    constraint chain_id == 1202;
+  }
+}

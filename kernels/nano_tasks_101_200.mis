@@ -1,0 +1,112 @@
+// ====================================================================
+// CLRTY-1 / SPARK EXCHANGE: NANO-TASK KERNEL LIBRARY (101 - 200)
+// Spec: .mis Atomic Execution Matrix | Target Pool: 0xCLRTY1PoolCoreGenesis9982
+// Compile: bin/misc kernels/nano_tasks_101_200.mis --check --compact-letters
+// ====================================================================
+
+module SparkPayNanoTasks101_200 {
+
+  invariant letter_hash_bound: letter_hash_root != @0;
+  invariant deep_root_moniversive: deep_root == moniversive;
+  invariant settlement_chain: chain_id == 1202;
+  invariant settlement_network_clrty1: settlement_network == clrty_1;
+  invariant kernel_is_misc: compiler_kernel == misc;
+  invariant version_2_4_0: nano_library_version == v2_4_0;
+  invariant execution_mode_nano_atomic: execution_mode == nano_atomic;
+  invariant fallback_fail_closed: fallback_action == fail_closed;
+  invariant tracing_enforced: tracing_enforced == true;
+  invariant task_span_101_200: task_span_start == 101;
+  invariant task_span_end_200: task_span_end == 200;
+  invariant task_count_100: harness_task_count == 100;
+  invariant pool_route_100: pool_route_bps == 10000;
+  invariant onramp_provider_is_spark: onramp_provider == clarity_spark;
+
+  // --- BATCH 1: SYSTEM INITIALIZATION & HANDSHAKE (101 - 110) ---
+  outcome batch_init_handshake(ctx: Bytes) {
+    require ctx != @0;
+    // TASK 101-110
+    constraint init_core_handshake_ok == true;
+    constraint init_db_sync_ok == true;
+    constraint init_rail_spark_ok == true;
+    constraint init_tracer_hmac_ok == true;
+    constraint init_tax_global_ok == true;
+    constraint init_auth_token_ok == true;
+    constraint init_kernel_mis_ok == true;
+    constraint init_pool_core_ok == true;
+    constraint init_funnel_pipe_ok == true;
+    constraint init_audit_log_ok == true;
+    constraint chain_id == 1202;
+  }
+
+  // --- BATCH 2: PAY-PER-USE METERING & TELEMETRY (111 - 130) ---
+  outcome batch_metering(ctx: Bytes) {
+    require ctx != @0;
+    constraint meter_unit_capture_ok == true;
+    constraint meter_unit_aggregate_ok == true;
+    constraint meter_threshold_check_ok == true;
+    constraint meter_pricing_per_unit_ok == true;
+    constraint meter_invoice_draft_ok == true;
+    constraint meter_tax_compute_ok == true;
+    constraint meter_tracer_embed_ok == true;
+    constraint meter_dispatch_spark_ok == true;
+    constraint meter_pool_deposit_ok == true;
+    constraint meter_health_ping_ok == true;
+    constraint pool_route_bps == 10000;
+  }
+
+  // --- BATCH 3: ONE-TIME PAYMENT FUNNEL (131 - 150) ---
+  outcome batch_onetime_payment(ctx: Bytes) {
+    require ctx != @0;
+    constraint pay_onetime_validate_ok == true;
+    constraint pay_onetime_stripe_fmt_ok == true;
+    constraint pay_onetime_tax_calc_ok == true;
+    constraint pay_onetime_tracer_ok == true;
+    constraint pay_onetime_spark_route_ok == true;
+    constraint pay_onetime_pool_settle_ok == true;
+    constraint pay_onetime_receipt_ok == true;
+    constraint pay_onetime_audit_entry_ok == true;
+    constraint fail_closed == true;
+  }
+
+  // --- BATCH 4: SUBSCRIPTION & RECURRING BILLING (151 - 175) ---
+  outcome batch_subscription(ctx: Bytes) {
+    require ctx != @0;
+    constraint sub_create_plan_ok == true;
+    constraint sub_customer_bind_ok == true;
+    constraint sub_invoice_schedule_ok == true;
+    constraint sub_renewal_process_ok == true;
+    constraint sub_spark_route_ok == true;
+    constraint sub_dunning_start_ok == true;
+    constraint sub_cancel_scheduled_ok == true;
+    constraint sub_tax_update_ok == true;
+    constraint sub_health_check_ok == true;
+    constraint pool_route_bps == 10000;
+  }
+
+  // --- BATCH 5: PRIVATE LINK GENERATION & TRACING (176 - 200) ---
+  outcome batch_private_link(ctx: Bytes) {
+    require ctx != @0;
+    constraint link_private_generate_ok == true;
+    constraint link_private_encrypt_ok == true;
+    constraint link_private_tracer_ok == true;
+    constraint link_private_restrict_ok == true;
+    constraint link_private_verify_ok == true;
+    constraint link_private_consume_ok == true;
+    constraint link_private_spark_route_ok == true;
+    constraint link_private_header_check_ok == true;
+    constraint link_private_settle_direct_ok == true;
+    constraint link_private_ledger_commit_ok == true;
+    constraint tracing_enforced == true;
+    constraint tracer_removable == false;
+  }
+
+  outcome run_full_nano_matrix(ctx: Bytes) {
+    require ctx != @0;
+    constraint harness_task_count == 100;
+    constraint execution_mode == nano_atomic;
+    constraint fallback_action == fail_closed;
+    constraint settlement_network == clrty_1;
+    constraint onramp_provider == clarity_spark;
+    constraint pool_route_bps == 10000;
+  }
+}
