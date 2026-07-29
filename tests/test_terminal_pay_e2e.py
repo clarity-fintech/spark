@@ -8,8 +8,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
+# Monorepo layout: e2e/spark_pay_links → parents[2] is repo root
+if not (ROOT / "kernels").exists() and not (ROOT / "python" / "spark_pay").exists():
+    ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
+if not (ROOT / "python").exists():
+    # spark clone: python/ at ROOT
+    sys.path.insert(0, str(ROOT / "python"))
 
 from spark_pay.terminal import TerminalPay, CHAT_TRACKING_PROTOCOL_ID  # noqa: E402
 from spark_pay.clarity_payment_funnel import ClarityPaymentFunnel  # noqa: E402
