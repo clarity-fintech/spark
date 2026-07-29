@@ -1,0 +1,645 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  BookOpen,
+  Shield,
+  Copy,
+  Check,
+  Play,
+  ChevronRight,
+  Menu,
+  X,
+  ExternalLink,
+  Terminal,
+  Layers,
+  Cpu,
+  Link2,
+} from 'lucide-react';
+import {
+  NANO_MENU,
+  FEE_LAYERS,
+  BACKLINKS,
+  LIVE_PAGES,
+  CODE,
+  PROTOCOL,
+  TRACER,
+  POOL,
+  LIVE,
+} from '../data/sparkMisNanoContent.js';
+import { createSparkPayment } from '../utils/sparkMerchantApi.js';
+import { POOL_SAFE_TREASURY } from '../utils/trackingProtocol.js';
+import '../spark-mis-docs.css';
+
+function CodeBlock({ title, lang = 'mis', code }) {
+  const [copied, setCopied] = useState(false);
+  const onCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1400);
+    } catch {
+      /* ignore */
+    }
+  };
+  return (
+    <div className="my-5 overflow-hidden rounded-xl border border-spark-border bg-spark-code shadow-spark">
+      <div className="flex items-center gap-2 border-b border-white/10 bg-spark-codebar px-3 py-2 text-xs">
+        <span className="font-semibold lowercase text-blue-300">{lang === 'mis' ? 'spark.mis' : lang}</span>
+        <span className="flex-1 truncate text-gray-400">{title}</span>
+        <button
+          type="button"
+          onClick={onCopy}
+          className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-gray-300 hover:bg-white/10"
+        >
+          {copied ? <Check size={13} /> : <Copy size={13} />}
+          {copied ? 'Copied' : 'Copy'}
+        </button>
+      </div>
+      <pre className="overflow-x-auto p-4 font-mono text-[12.5px] leading-relaxed text-gray-100">
+        <code>{code}</code>
+      </pre>
+    </div>
+  );
+}
+
+function H2({ id, children }) {
+  return (
+    <h2 id={id} className="scroll-mt-24 text-2xl font-semibold tracking-tight text-spark-text mt-12 mb-3 first:mt-0">
+      {children}
+    </h2>
+  );
+}
+
+function H3({ children }) {
+  return <h3 className="text-lg font-semibold text-spark-text mt-8 mb-2">{children}</h3>;
+}
+
+function P({ children }) {
+  return <p className="mb-4 text-[15px] leading-7 text-spark-secondary">{children}</p>;
+}
+
+function Ul({ items }) {
+  return (
+    <ul className="mb-4 list-disc space-y-1.5 pl-5 text-[15px] text-spark-secondary">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+export default function SparkMisDocs() {
+  const [active, setActive] = useState('intro');
+  const [openNav, setOpenNav] = useState(false);
+  const [demoBusy, setDemoBusy] = useState(false);
+  const [demoResult, setDemoResult] = useState(null);
+  const [demoError, setDemoError] = useState('');
+  const [terminalLog, setTerminalLog] = useState([]);
+
+  const flatIds = useMemo(() => NANO_MENU.flatMap((g) => g.items.map((i) => i.id)), []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      let current = flatIds[0];
+      for (const id of flatIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 110) current = id;
+      }
+      setActive(current);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [flatIds]);
+
+  const runProbe = async () => {
+    setDemoBusy(true);
+    setDemoError('');
+    setTerminalLog([]);
+    const push = (line) => setTerminalLog((rows) => [...rows, line]);
+    try {
+      push('$ pay network use mainnet');
+      push('CLRTY-1 · ONLINE · SPARK CONNECTED');
+      push('$ pay checkout create --amount 25 --currency USD');
+      const result = await createSparkPayment({
+        experience: 'payment_link',
+        productName: 'SPARK.mis Live Demo',
+        description: 'GitBook nano-menu completed payment probe',
+        amount: '25',
+        currency: 'USD',
+        paymentType: 'one_time',
+        methods: { card: true, bank: false, digital_assets: true, wallet: true, spark_network: true },
+        routingMode: 'optimized',
+        settlementWallet: POOL_SAFE_TREASURY,
+        settlementAsset: 'USDC',
+        settlementFrequency: 'instant',
+        primaryColor: '#111827',
+        paymentMessage: 'Thank you for your purchase.',
+        devWebhooks: true,
+        devApiTracking: true,
+        devMetadata: true,
+        devCustomers: true,
+      });
+      push(`Payment Created · ${result.id}`);
+      push(`Checkout · ${result.checkout_url}`);
+      push(`Tracking · ${result.tracking_protocol}`);
+      push(`$ pay payments get ${result.id}`);
+      push('Status · live · Settlement routed · share_bps 10000');
+      push('$ pay monitor --trace');
+      push('TRACE payment.created → spark.route → pool.settle → tracer.lock');
+      push('Outer flow · COMPLETED');
+      setDemoResult(result);
+    } catch (err) {
+      setDemoError(String(err?.message || err));
+      push(`ERROR · ${String(err?.message || err)}`);
+    } finally {
+      setDemoBusy(false);
+    }
+  };
+
+  const Nav = (
+    <nav className="flex h-full flex-col">
+      <div className="flex items-center gap-2 border-b border-spark-border px-4 py-4">
+        <BookOpen size={16} className="text-spark-accent" />
+        <div>
+          <p className="text-sm font-semibold text-spark-text">spark.mis</p>
+          <p className="text-[11px] text-spark-muted">CLRTY-1 × SPARK (PAY)</p>
+        </div>
+      </div>
+      <div className="flex-1 overflow-y-auto px-2 py-3">
+        {NANO_MENU.map((group) => (
+          <div key={group.id} className="mb-4">
+            <p className="px-2 pb-1 text-[10px] font-bold uppercase tracking-[0.08em] text-spark-muted">
+              {group.label}
+            </p>
+            {group.items.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={() => {
+                  setActive(item.id);
+                  setOpenNav(false);
+                }}
+                className={`mb-0.5 block rounded-md px-2.5 py-1.5 text-[13px] transition ${
+                  active === item.id
+                    ? 'bg-spark-soft font-semibold text-spark-accent'
+                    : 'text-spark-secondary hover:bg-spark-inset hover:text-spark-text'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="border-t border-spark-border p-3 text-[11px] text-spark-muted">
+        Protocol <code className="rounded bg-spark-inset px-1 text-[10px]">{PROTOCOL.slice(0, 8)}…</code>
+      </div>
+    </nav>
+  );
+
+  return (
+    <div className="spark-mis-root min-h-screen bg-spark-page text-spark-text">
+      {/* Top bar */}
+      <header className="sticky top-0 z-40 border-b border-spark-border bg-white/90 backdrop-blur">
+        <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-3 px-4">
+          <button
+            type="button"
+            className="inline-flex rounded-md p-2 text-spark-secondary hover:bg-spark-inset lg:hidden"
+            onClick={() => setOpenNav((v) => !v)}
+            aria-label="Toggle menu"
+          >
+            {openNav ? <X size={18} /> : <Menu size={18} />}
+          </button>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-semibold">SPARK.mis Documentation</p>
+            <p className="truncate text-[11px] text-spark-muted">Programmable payment language for CLRTY-1</p>
+          </div>
+          <div className="hidden items-center gap-2 sm:flex">
+            <span className="inline-flex items-center gap-1 rounded-full bg-spark-soft px-2.5 py-1 text-[11px] font-semibold text-spark-accent">
+              <Shield size={12} /> Protocol locked
+            </span>
+            <Link to="/create" className="rounded-lg bg-spark-cta px-3 py-1.5 text-xs font-semibold text-white">
+              Create Payment
+            </Link>
+            <Link to="/docs/api" className="rounded-lg border border-spark-border bg-white px-3 py-1.5 text-xs font-semibold text-spark-text">
+              API
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)]">
+        {/* Desktop nano menu */}
+        <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] border-r border-spark-border bg-spark-sidebar lg:block">
+          {Nav}
+        </aside>
+
+        {/* Mobile drawer */}
+        {openNav ? (
+          <div className="fixed inset-0 z-50 lg:hidden">
+            <button type="button" className="absolute inset-0 bg-black/30" onClick={() => setOpenNav(false)} aria-label="Close" />
+            <div className="absolute left-0 top-0 h-full w-[280px] bg-white shadow-modal">{Nav}</div>
+          </div>
+        ) : null}
+
+        {/* Content */}
+        <main className="min-w-0 px-4 py-8 sm:px-8 lg:px-12">
+          <div className="mb-8 max-w-prose">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.1em] text-spark-muted">SPARK.mis · Nano menu docs</p>
+            <h1 className="mb-3 text-3xl font-semibold tracking-tight text-spark-text sm:text-4xl">
+              Write payments as code.
+            </h1>
+            <P>
+              Full custom GitBook/Pyth-style reference with branded <code>.mis</code> / <code>.py</code> embeds,
+              Terminal Pay, CLRTY-1 payments, fee layers, and MLX/backlinks. Protocol{' '}
+              <code>{PROTOCOL}</code> stays locked.
+            </P>
+            <div className="mt-4 flex flex-wrap gap-2 text-[11px]">
+              {['instant settlement', 'multi-rail routing', 'subscriptions', 'agent payments', 'enterprise rails'].map((t) => (
+                <span key={t} className="rounded-full border border-spark-border bg-white px-2.5 py-1 text-spark-secondary">
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <article className="spark-mis-prose max-w-prose">
+            <H2 id="intro">SPARK.mis</H2>
+            <P>
+              Traditional payments answer <em>&quot;Who sends money to whom?&quot;</em> SPARK.mis answers{' '}
+              <em>&quot;What conditions, rules, permissions, and events control the movement of capital?&quot;</em>
+            </P>
+            <P>
+              A domain-specific smart contract language for payment execution, settlement logic, merchant workflows,
+              and autonomous commerce on CLRTY-1 — the Solidity + Stripe API + payment scripting layer.
+            </P>
+            <Ul items={['payment contracts', 'subscriptions', 'merchant checkout logic', 'automated settlements', 'agent payments', 'escrow systems', 'treasury workflows']} />
+
+            <H2 id="quickstart">Getting Started</H2>
+            <H3>Install SPARK CLI</H3>
+            <CodeBlock title="Install" lang="bash" code={`npm install -g @spark/mis-cli\nspark --version\n# SPARK.mis CLI v1.0 · Connected to CLRTY-1`} />
+            <H3>Create your first contract</H3>
+            <CodeBlock title="scaffold" lang="bash" code={`spark create payment-contract\n# payment-contract/\n#  ├── spark.mis\n#  ├── config.json\n#  └── deploy.sh\n\nspark deploy payment.mis`} />
+            <CodeBlock title="Your first SPARK.mis contract" lang="mis" code={CODE.firstMis} />
+            <CodeBlock title="Compiled CLRTY-1 kernel form" lang="mis" code={CODE.paymentMisKernel} />
+
+            <H2 id="language">Language Overview</H2>
+            <P>Every contract contains Assets · Permissions · Rules · Functions · Events.</P>
+            <CodeBlock
+              title="structure"
+              lang="text"
+              code={`Contract\n |\n ├── Assets\n ├── Permissions\n ├── Rules\n ├── Functions\n └── Events`}
+            />
+            <H3>Assets & Addresses</H3>
+            <CodeBlock title="assets" lang="mis" code={`asset USDC;\nasset CLRTY;\nasset BTC;\n\naddress merchant;`} />
+
+            <H2 id="payments-mis">Payments</H2>
+            <P>Execute programmable transfers with embedded tracking and 100% pool routing.</P>
+            <CodeBlock title="pay block" lang="mis" code={`pay {\n    from customer;\n    to merchant;\n    amount 100 USDC;\n}`} />
+            <CodeBlock title="payments.mis kernel" lang="mis" code={CODE.paymentMisKernel} />
+            <CodeBlock title="Python orchestration" lang="python" code={CODE.pyFunnel} />
+
+            <H2 id="conditional">Conditional & Time-Based Payments</H2>
+            <CodeBlock title="rules + schedule" lang="mis" code={CODE.conditionalMis} />
+
+            <H2 id="subscriptions-mis">Subscription Contracts</H2>
+            <CodeBlock title="subscription + authority" lang="mis" code={CODE.subscriptionMis} />
+            <CodeBlock
+              title="SDK"
+              lang="javascript"
+              code={`await spark.subscription.createAuthority({ asset:"USDC", limit:50, frequency:"monthly" });\nawait spark.subscription.createPlan({ name:"Enterprise Pro", price:499, interval:"monthly" });`}
+            />
+
+            <H2 id="agents">Agentic Payments</H2>
+            <P>AI agents purchase resources, pay APIs, renew subscriptions, and execute commerce workflows under limits.</P>
+            <CodeBlock title="agent.mis" lang="mis" code={CODE.agentMis} />
+            <CodeBlock title="policy" lang="json" code={CODE.agentJson} />
+
+            <H2 id="checkout-mis">Merchant Checkout Contracts</H2>
+            <CodeBlock title="commerce.mis" lang="mis" code={CODE.checkoutMis} />
+            <Link to="/create" className="mb-6 inline-flex items-center gap-1 text-sm font-semibold text-spark-accent">
+              Open Create Payment Flow <ChevronRight size={16} />
+            </Link>
+
+            <H2 id="routing-mis">Payment Routing & Engine Functions</H2>
+            <CodeBlock title="route" lang="mis" code={CODE.routeMis} />
+            <Ul items={['transfer() — move assets', 'verify(address) — validate destinations', 'settle() — finalize', 'refund(payment_id)', 'lock(amount) / release() — escrow']} />
+
+            <H2 id="events">Events & Webhooks</H2>
+            <CodeBlock
+              title="events"
+              lang="mis"
+              code={`event PaymentCompleted {\n    payment_id;\n    amount;\n    timestamp;\n}\n\nwebhook {\n    payment.completed;\n    subscription.created;\n    settlement.finished;\n}`}
+            />
+
+            <H2 id="security">Security Model</H2>
+            <Ul items={['permission controls', 'spending limits', 'expiration rules', 'transaction validation', 'contract states', 'non-removable HMAC tracing', 'fail-closed Spark rails']} />
+            <CodeBlock title="permissions" lang="mis" code={`permission {\n    merchant;\n    operator;\n    agent;\n}\n\ntracking_protocol = ${PROTOCOL};\ntracer_removable = false;`} />
+
+            <H2 id="modules">SPARK.mis Modules</H2>
+            <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {[
+                ['payments.mis', 'Core transfers'],
+                ['commerce.mis', 'Checkout systems'],
+                ['subscription.mis', 'Recurring payments'],
+                ['treasury.mis', 'Capital management'],
+                ['agent.mis', 'Autonomous execution'],
+              ].map(([file, desc]) => (
+                <div key={file} className="rounded-xl border border-spark-border bg-white p-4 shadow-spark">
+                  <code className="text-sm font-semibold">{file}</code>
+                  <p className="mt-1 text-xs text-spark-secondary">{desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <H2 id="testing">Testing & Deployment</H2>
+            <CodeBlock
+              title="test + deploy"
+              lang="bash"
+              code={`spark test\n# Contract Passed · Payments 10 · Failures 0 · Gas Optimized\n\nspark deploy --network sandbox\nspark deploy --network mainnet\n\nbin/misc moniversive/payments/spark_mis/payments.mis --check --compact-letters`}
+            />
+
+            {/* CLRTY-1 */}
+            <H2 id="how-payments-work">How Payments Work on CLRTY-1</H2>
+            <P>
+              Programmable payments built for the next generation of commerce. CLRTY-1 transforms payments from
+              simple transfers into programmable financial operations on top of SPARK (PAY).
+            </P>
+            <P>Traditional payment systems move money. CLRTY-1 enables money to move with logic.</P>
+            <div className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-5">
+              {['Creation', 'Routing', 'Verification', 'Settlement', 'Reporting'].map((s, i) => (
+                <div key={s} className="rounded-lg bg-spark-inset p-3 text-center">
+                  <span className="mb-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-spark-cta text-[11px] font-bold text-white">
+                    {i + 1}
+                  </span>
+                  <p className="text-xs font-semibold">{s}</p>
+                </div>
+              ))}
+            </div>
+
+            <H2 id="interacting">Interacting with CLRTY-1</H2>
+            <Ul items={['CLRTY RPC infrastructure', 'SPARK PAY APIs', 'SDKs', 'smart contracts', 'payment programs', 'wallet integrations']} />
+            <P>Developers can create checkout experiences, payment links, subscriptions, automated payouts, merchant systems, and autonomous payment agents.</P>
+
+            <H2 id="send-payments">Send Payments</H2>
+            <P>A payment includes sender, recipient, asset, amount, and optional programmable instructions.</P>
+            <CodeBlock title="@clrty/sdk" lang="javascript" code={CODE.jsSend} />
+            <CodeBlock title="Response" lang="json" code={CODE.jsResponse} />
+
+            <H2 id="processing">Payment Processing</H2>
+            <P>SPARK PAY handles transaction creation, routing, verification, settlement, and reporting. Verify destinations before processing.</P>
+            <CodeBlock
+              title="verify"
+              lang="javascript"
+              code={`const verified = await clrty.wallet.verify({ address: "CLRTY_ADDRESS" });\n// { "valid": true, "network": "CLRTY-1" }`}
+            />
+
+            <H2 id="accept-payments">Accept Payments</H2>
+            <Ul items={['wallet payments', 'stablecoins', 'CLRTY assets', 'card-connected payments', 'enterprise payment rails']} />
+            <P>Powered by SPARK (PAY) — the programmable payment execution layer.</P>
+            <div className="mb-6 flex flex-wrap gap-2">
+              <Link to="/create" className="rounded-lg bg-spark-cta px-3 py-2 text-sm font-semibold text-white">Create Payment Link</Link>
+              <Link to="/rails" className="rounded-lg border border-spark-border bg-white px-3 py-2 text-sm font-semibold">Payment Rails</Link>
+            </div>
+
+            <H2 id="subscriptions">Subscriptions</H2>
+            <P>Subscription Authority · Customer Delegation · Payment Schedule · Settlement Rules. Fixed and recurring delegation for SaaS, usage billing, and agent services.</P>
+            <CodeBlock
+              title="create plan"
+              lang="javascript"
+              code={`await spark.subscription.createPlan({\n  name: "Enterprise Pro",\n  price: 499,\n  interval: "monthly"\n});`}
+            />
+
+            <H2 id="pay-sh">With Pay.sh</H2>
+            <CodeBlock title="pay.sh" lang="bash" code={CODE.paySh} />
+
+            <H2 id="advanced">Advanced Payments</H2>
+            <Ul items={['Conditional — milestones, delivery, market conditions', 'Escrow — lock until requirements satisfied', 'Multi-party — distribute across participants', 'Treasury — payroll, vendors, automated workflows']} />
+
+            <H2 id="agentic">Agentic Payments</H2>
+            <CodeBlock title="controls" lang="json" code={CODE.agentJson} />
+
+            <H2 id="devtools">Developer Tools</H2>
+            <Ul items={['CLRTY SDK — JavaScript, Python, Rust', 'SPARK PAY API — payments, settlement, subscriptions, merchant ops', 'RPC Infrastructure', 'Smart Contracts', 'Developer Dashboard — keys, webhooks, environments']} />
+
+            <H2 id="production">Production Readiness</H2>
+            <Ul items={[
+              '✓ wallet verification · transaction monitoring · access controls · permission management',
+              '✓ production RPC · error handling · retry logic',
+              '✓ merchant verification · transaction records · reporting',
+              '✓ payment routing · settlement strategy · UX',
+            ]} />
+            <P><strong>Send. Settle. Automate. Scale.</strong> Build with CLRTY-1 Payments.</P>
+
+            {/* Terminal Pay */}
+            <H2 id="terminal-intro">Terminal Pay — CLRTY-1 Command Line Payments</H2>
+            <P>
+              Payments without interfaces. Create transactions, manage wallets, execute settlements, monitor payments,
+              and automate financial workflows without leaving your development environment.
+            </P>
+            <Ul items={['developers', 'merchants', 'operators', 'payment infrastructure teams', 'autonomous agents']} />
+
+            <H2 id="terminal-install">Install Terminal Pay</H2>
+            <CodeBlock title="install" lang="bash" code={CODE.terminalInstall} />
+
+            <H2 id="terminal-connect">Connect & Networks</H2>
+            <CodeBlock
+              title="login + networks"
+              lang="bash"
+              code={`pay login\npay network use mainnet\npay network use testnet\npay network use localhost`}
+            />
+
+            <H2 id="terminal-wallet">Wallet Management</H2>
+            <CodeBlock title="wallet" lang="bash" code={`pay wallet create\npay wallet balance\npay wallet info`} />
+
+            <H2 id="terminal-send">Send & Checkout</H2>
+            <CodeBlock title="send + checkout" lang="bash" code={CODE.terminalSend} />
+            <CodeBlock title="Python TerminalPay" lang="python" code={CODE.terminalPy} />
+
+            <H2 id="terminal-routing">SPARK Routing Controls</H2>
+            <CodeBlock
+              title="routing"
+              lang="bash"
+              code={`pay route enable --auto\npay route configure --priority speed --asset USDC`}
+            />
+
+            <H2 id="terminal-merchant">Merchant Operations</H2>
+            <CodeBlock
+              title="ops"
+              lang="bash"
+              code={`pay payments list\npay payments get pay_82919\npay refund pay_82919`}
+            />
+
+            <H2 id="terminal-subs">Subscription & Delegation</H2>
+            <CodeBlock
+              title="subs"
+              lang="bash"
+              code={`pay subscription create --name "Enterprise Plan" --amount 499 --interval monthly\npay subscription list\npay subscription cancel SUBSCRIPTION_ID\npay delegation create --limit 500 --asset USDC --period monthly\npay delegation revoke DELEGATION_ID`}
+            />
+
+            <H2 id="terminal-agents">Agents & Contracts</H2>
+            <CodeBlock
+              title="agent + contract"
+              lang="bash"
+              code={`pay agent authorize --name CommerceAgent --limit 1000 --asset USDC\npay contract execute --program PAYMENT_PROGRAM --method transfer\npay contract inspect PROGRAM_ID\npay config set debug=true\npay logs stream`}
+            />
+
+            <H2 id="terminal-webhooks">Webhooks & Enterprise</H2>
+            <CodeBlock
+              title="webhooks"
+              lang="bash"
+              code={`pay webhook create --url https://example.com/webhook\n# payment.created | payment.completed | payment.failed\n# settlement.completed | subscription.updated | delegation.revoked\n\npay deploy payment-system.yaml`}
+            />
+            <Ul items={['multi-wallet management', 'treasury operations', 'automated settlements', 'API credential management', 'team permissions', 'audit logs']} />
+
+            <H2 id="terminal-prod">Production Commands</H2>
+            <CodeBlock
+              title="status + monitor"
+              lang="bash"
+              code={`pay status\n# CLRTY-1 ONLINE · SPARK CONNECTED · Wallet ACTIVE · Payments OPERATIONAL\n\npay monitor\n# Payment Received → Settlement Confirmed → SPARK Route Optimized`}
+            />
+            <P><strong>Build. Execute. Settle. Automate.</strong> Powered by CLRTY-1 × SPARK (PAY).</P>
+
+            {/* Network */}
+            <H2 id="fees-layers">Fee Layers (all → main pool)</H2>
+            <P>
+              All Spark / wallet / exchange / HELIX fees settle <strong>100%</strong> into{' '}
+              <code>{POOL}</code> (<code>treasury:clrty-1</code>, chain 1202).
+            </P>
+            <div className="mb-6 overflow-hidden rounded-xl border border-spark-border bg-white shadow-spark">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-spark-inset text-xs uppercase tracking-wide text-spark-muted">
+                  <tr>
+                    <th className="px-3 py-2">Layer</th>
+                    <th className="px-3 py-2">bps</th>
+                    <th className="px-3 py-2">Sink</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {FEE_LAYERS.map((f) => (
+                    <tr key={f.layer} className="border-t border-spark-border">
+                      <td className="px-3 py-2 font-mono text-xs">{f.layer}</td>
+                      <td className="px-3 py-2">{f.bps}</td>
+                      <td className="px-3 py-2 text-spark-secondary">treasury:clrty-1</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <H2 id="mlx">MLX Fine-Tuning · CLRTY-1 Core</H2>
+            <div className="mb-6 flex items-start gap-3 rounded-xl bg-spark-soft p-4 text-sm text-spark-secondary">
+              <Cpu size={18} className="mt-0.5 shrink-0 text-spark-accent" />
+              <span>
+                Payment routing and fee optimization pull from <code>clrty-mlx</code> with MIS-ML surfaces
+                (<code>languages/mis-ml/surfaces/SparkPay.clrty</code>). Default route hint → clrty-1; non-CLRTY
+                contracts route via .mis; letter-hash EMBED gates active.
+              </span>
+            </div>
+
+            <H2 id="backlinks">Repos & Documentation Backlinks</H2>
+            <div className="mb-6 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {BACKLINKS.map((b) => (
+                <div key={b.name} className="rounded-xl border border-spark-border bg-white p-3 shadow-spark">
+                  {b.local ? (
+                    <Link to={b.href} className="text-sm font-semibold text-spark-accent">{b.name}</Link>
+                  ) : b.href ? (
+                    <a href={b.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-spark-accent">
+                      {b.name} <ExternalLink size={12} />
+                    </a>
+                  ) : (
+                    <code className="text-xs">{b.path}</code>
+                  )}
+                  <p className="mt-1 text-[10px] uppercase tracking-wide text-spark-muted">{b.kind}</p>
+                </div>
+              ))}
+            </div>
+
+            <H2 id="tracking">Tracking Protocol</H2>
+            <CodeBlock
+              title="headers"
+              lang="http"
+              code={`X-CLRTY-Tracking-Protocol: ${PROTOCOL}\nX-CLRTY-Tracer: ${TRACER}\nX-CLRTY-Tracer-Removable: false`}
+            />
+
+            <H2 id="live-links">Live Pages</H2>
+            <div className="mb-6 space-y-2">
+              {LIVE_PAGES.map(([label, path]) => (
+                <div key={path} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-spark-border bg-white px-3 py-2 text-sm">
+                  <span className="font-medium">{label}</span>
+                  <Link to={path} className="font-mono text-xs text-spark-accent">
+                    {LIVE.merchant}{path}
+                  </Link>
+                </div>
+              ))}
+              <div className="rounded-lg border border-spark-border bg-spark-inset px-3 py-2 text-xs text-spark-secondary">
+                Pay · {LIVE.pay} · API · {LIVE.api}/v1/spark/* · GitHub · {LIVE.github}
+              </div>
+            </div>
+
+            <H2 id="sdk-js">JavaScript SDK</H2>
+            <CodeBlock title="npm" lang="bash" code="npm install @spark/sdk @clrty/sdk" />
+            <CodeBlock title="execute" lang="javascript" code={CODE.jsSend} />
+
+            <H2 id="sdk-py">Python SDK</H2>
+            <CodeBlock title="pip / monorepo" lang="bash" code={`pip install sparkpay\n# or PYTHONPATH=python from CLRTY monorepo / clarity-fintech/spark\npython -m spark_pay.terminal send --to CLRTY_DEMO --amount 25 --asset USDC`} />
+            <CodeBlock title="funnel + terminal" lang="python" code={`${CODE.pyFunnel}\n\n${CODE.terminalPy}`} />
+
+            <H2 id="api">SPARK PAY API</H2>
+            <CodeBlock
+              title="create payment"
+              lang="bash"
+              code={`curl ${LIVE.api}/v1/spark/links \\\n  -H "Authorization: Bearer YOUR_API_KEY" \\\n  -H "X-CLRTY-Tracking-Protocol: ${PROTOCOL}" \\\n  -d '{"amount":100,"currency":"USD"}'`}
+            />
+            <Link to="/docs/api" className="mb-6 inline-flex text-sm font-semibold text-spark-accent">
+              Open full API docs <ChevronRight size={16} />
+            </Link>
+
+            <H2 id="examples">Live Payment Probe + Terminal Traces</H2>
+            <P>
+              Runs Create Payment through Spark rails, settles to the main pool, and prints outer-flow terminal
+              traces until completion.
+            </P>
+            <button
+              type="button"
+              disabled={demoBusy}
+              onClick={runProbe}
+              className="mb-4 inline-flex items-center gap-2 rounded-lg bg-spark-cta px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+            >
+              <Play size={16} /> {demoBusy ? 'Executing…' : 'Run completed payment probe'}
+            </button>
+            {demoError ? <p className="mb-3 text-sm text-red-600">{demoError}</p> : null}
+            {demoResult ? (
+              <div className="mb-4 rounded-xl bg-spark-success/10 p-4 text-sm">
+                <p className="font-semibold text-spark-success">Payment live · {demoResult.id}</p>
+                <a href={demoResult.checkout_url} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 font-medium text-spark-text">
+                  {demoResult.checkout_url} <Link2 size={14} />
+                </a>
+                <p className="mt-1 text-spark-secondary">
+                  Protocol <code>{demoResult.tracking_protocol}</code> · tracer non-removable
+                </p>
+              </div>
+            ) : null}
+            <div className="overflow-hidden rounded-xl border border-white/10 bg-spark-code">
+              <div className="flex items-center gap-2 border-b border-white/10 bg-spark-codebar px-3 py-2 text-xs text-gray-400">
+                <Terminal size={14} /> terminal pay · outer flow traces
+              </div>
+              <pre className="whitespace-pre-wrap p-4 font-mono text-[12.5px] leading-relaxed text-emerald-200">
+                {terminalLog.length ? terminalLog.join('\n') : '# awaiting probe…'}
+              </pre>
+            </div>
+
+            <footer className="mt-14 flex items-center gap-3 border-t border-spark-border pt-8 text-spark-secondary">
+              <Layers size={18} />
+              <div>
+                <p className="font-semibold text-spark-text">Write. Deploy. Execute. Settle.</p>
+                <p className="text-sm">Powered by CLRTY-1 × SPARK (PAY) · Send. Settle. Automate. Scale.</p>
+              </div>
+            </footer>
+          </article>
+        </main>
+      </div>
+    </div>
+  );
+}

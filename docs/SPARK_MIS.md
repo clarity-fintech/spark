@@ -1,13 +1,21 @@
-# SPARK.mis Documentation
+# SPARK.mis Documentation (Nano Menu)
 
-**The programmable payment language for CLRTY-1**
+**Live:** https://exchange.clarity-fintech.com/merchant/docs/spark.mis
 
-Tracking protocol: `348d017e-610e-4754-a771-5a8918d3ed7c` (non-removable)
+GitBook/Pyth-style Tailwind + React page with branded `.mis` / `.py` embeds.
 
-Merchant UI (nano menu): `/docs/spark.mis` · `/docs/payments` · `/docs/terminal-pay`
+**Tracking protocol:** `348d017e-610e-4754-a771-5a8918d3ed7c` (non-removable)
 
-Modules: `kernels/modules/{payments,subscription,agent,commerce}.mis`
+## Routes
+- `/docs/spark.mis` — primary
+- `/docs/payments` — CLRTY-1 Payments
+- `/docs/terminal-pay` — Terminal Pay
 
-Terminal Pay: `python -m spark_pay.terminal`
+## Sections
+SPARK.mis · CLRTY-1 Payments · Terminal Pay · Network & Fees · SDKs & Live Probe
 
-See also: `CREATE_PAYMENT_FLOW.md`, `SPARK_PAY_API.md`, CLRTY-1 Payments + Terminal Pay sections in merchant docs.
+## Source
+- Merchant: `cloudflare/spark-pay/merchant/src/pages/SparkMisDocs.jsx`
+- Content: `cloudflare/spark-pay/merchant/src/data/sparkMisNanoContent.js`
+- Kernels: `kernels/modules/*.mis`
+- Terminal: `python -m spark_pay.terminal`

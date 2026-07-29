@@ -34,12 +34,16 @@
     "api_docs": "cloudflare/spark-pay/merchant/src/pages/SparkPayApiDocs.jsx",
     "success": "cloudflare/spark-pay/merchant/src/pages/LinkSuccess.jsx",
     "tracking_util": "cloudflare/spark-pay/merchant/src/utils/trackingProtocol.js",
-    "create_api": "cloudflare/spark-pay/merchant/src/utils/sparkMerchantApi.js"
+    "create_api": "cloudflare/spark-pay/merchant/src/utils/sparkMerchantApi.js",
+    "spark_mis_docs": "cloudflare/spark-pay/merchant/src/pages/SparkMisDocs.jsx",
+    "spark_mis_content": "cloudflare/spark-pay/merchant/src/data/sparkMisNanoContent.js"
   },
   "docs": {
     "create_payment_flow": "docs/CREATE_PAYMENT_FLOW.md",
-    "spark_pay_api": "docs/SPARK_PAY_API.md"
+    "spark_pay_api": "docs/SPARK_PAY_API.md",
+    "spark_mis": "docs/SPARK_MIS.md"
   },
   "kernel": "kernels/pay_link_routing.mis",
-  "status": "fully_connected"
+  "status": "fully_connected",
+  "ui": "tailwind_gitbook_nano_menu"
 }
