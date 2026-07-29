@@ -1,14 +1,19 @@
 /**
- * SPARK.mis GitBook/Pyth-style nano-menu documentation content
+ * SPARK.mis GitBook/Pyth-style nano-menu — full live data registry
  * Protocol: 348d017e-610e-4754-a771-5a8918d3ed7c (non-removable)
+ * Page: /docs/spark.mis (full-bleed Tailwind React)
  */
 export const PROTOCOL = '348d017e-610e-4754-a771-5a8918d3ed7c';
 export const TRACER = 'clrty_embedded_trace_v1';
 export const POOL = '0x91ba6194e3d48017f1fC002407ebF8796Ec72f8f';
+export const POOL_LABEL = '0xCLRTY1PoolCoreGenesis9982';
+export const CHAIN_ID = 1202;
+
 export const LIVE = {
   merchant: 'https://exchange.clarity-fintech.com/merchant',
   sparkHost: 'https://spark.clarity-fintech.com',
   pay: 'https://pay.clarity-fintech.com',
+  share: 'https://pay.clarity.network',
   api: 'https://api.clarity-fintech.com',
   github: 'https://github.com/clarity-fintech/spark',
 };
@@ -90,44 +95,61 @@ export const NANO_MENU = [
   },
 ];
 
+/** Absolute live URLs for every core page + every nano-menu section anchor */
+export const LIVE_PAGES = [
+  { label: 'Create Payment Flow', path: '/create', url: `${LIVE.merchant}/create` },
+  { label: 'Payment Success', path: '/create/success', url: `${LIVE.merchant}/create/success` },
+  { label: 'SPARK.mis Docs', path: '/docs/spark.mis', url: `${LIVE.merchant}/docs/spark.mis` },
+  { label: 'SPARK.mis (alias)', path: '/docs/spark-mis', url: `${LIVE.merchant}/docs/spark-mis` },
+  { label: 'CLRTY-1 Payments', path: '/docs/payments', url: `${LIVE.merchant}/docs/payments` },
+  { label: 'Terminal Pay', path: '/docs/terminal-pay', url: `${LIVE.merchant}/docs/terminal-pay` },
+  { label: 'SPARK PAY API', path: '/docs/api', url: `${LIVE.merchant}/docs/api` },
+  { label: 'Developer Hub', path: '/developer', url: `${LIVE.merchant}/developer` },
+  { label: 'Developer Docs', path: '/developer/docs', url: `${LIVE.merchant}/developer/docs` },
+  { label: 'Payment Links', path: '/links', url: `${LIVE.merchant}/links` },
+  { label: 'Webhooks', path: '/webhooks', url: `${LIVE.merchant}/webhooks` },
+  { label: 'Payment Rails', path: '/rails', url: `${LIVE.merchant}/rails` },
+  { label: 'Overview', path: '/', url: `${LIVE.merchant}/` },
+];
+
+export const SECTION_ANCHORS = NANO_MENU.flatMap((g) =>
+  g.items.map((item) => ({
+    group: g.label,
+    id: item.id,
+    label: item.label,
+    url: `${LIVE.merchant}/docs/spark.mis#${item.id}`,
+  })),
+);
+
 export const FEE_LAYERS = [
-  { layer: 'spark.checkout', bps: 100 },
-  { layer: 'spark.platform_fee', bps: 100 },
-  { layer: 'spark.url_execution', bps: 100 },
-  { layer: 'payflow.subscription', bps: 50 },
-  { layer: 'payflow.api_payments', bps: 50 },
-  { layer: 'payflow.instant_settle', bps: 75 },
-  { layer: 'payflow.p2p_escrow', bps: 100 },
-  { layer: 'payflow.stablecoin', bps: 10 },
+  { layer: 'spark.checkout', bps: 100, sink: 'treasury:clrty-1' },
+  { layer: 'spark.platform_fee', bps: 100, sink: 'treasury:clrty-1' },
+  { layer: 'spark.url_execution', bps: 100, sink: 'treasury:clrty-1' },
+  { layer: 'payflow.subscription', bps: 50, sink: 'treasury:clrty-1' },
+  { layer: 'payflow.api_payments', bps: 50, sink: 'treasury:clrty-1' },
+  { layer: 'payflow.instant_settle', bps: 75, sink: 'treasury:clrty-1' },
+  { layer: 'payflow.p2p_escrow', bps: 100, sink: 'treasury:clrty-1' },
+  { layer: 'payflow.stablecoin', bps: 10, sink: 'treasury:clrty-1' },
 ];
 
 export const BACKLINKS = [
   { name: 'clarity-fintech/spark', href: 'https://github.com/clarity-fintech/spark', kind: 'repo' },
+  { name: 'CLRTY-1 ALE', href: 'https://github.com/clarity-fintech/CLRTY-1-ALE-Atomic-Liquidity', kind: 'repo' },
   { name: 'CREATE_PAYMENT_FLOW.md', href: 'https://github.com/clarity-fintech/spark/blob/main/docs/CREATE_PAYMENT_FLOW.md', kind: 'docs' },
   { name: 'SPARK_PAY_API.md', href: 'https://github.com/clarity-fintech/spark/blob/main/docs/SPARK_PAY_API.md', kind: 'docs' },
   { name: 'SPARK_MIS.md', href: 'https://github.com/clarity-fintech/spark/blob/main/docs/SPARK_MIS.md', kind: 'docs' },
+  { name: 'pay_link_routing.mis', href: 'https://github.com/clarity-fintech/spark/blob/main/kernels/pay_link_routing.mis', kind: 'mis' },
   { name: 'kernels/modules', href: 'https://github.com/clarity-fintech/spark/tree/main/kernels/modules', kind: 'mis' },
   { name: 'Create Payment', href: '/create', kind: 'ui', local: true },
   { name: 'SPARK PAY API', href: '/docs/api', kind: 'ui', local: true },
   { name: 'packages/clarity_spark', path: 'packages/clarity_spark', kind: 'monorepo' },
+  { name: 'cloudflare/spark-pay', path: 'cloudflare/spark-pay', kind: 'monorepo' },
   { name: 'SparkPay.clrty', path: 'languages/mis-ml/surfaces/SparkPay.clrty', kind: 'mis-ml' },
   { name: 'fees.spark.js', path: 'packages/clarity_spark/src/monetization/fees.spark.js', kind: 'fees' },
   { name: 'pool routing', path: 'CLRTY_SUBSTRATE/boot/clrty1_main_fee_pool_routing.json', kind: 'boot' },
   { name: 'value_route', path: 'monetization-layers/payment_rails/value_route.json', kind: 'rails' },
+  { name: 'cross_route', path: 'monetization-layers/surfaces/cross_route.json', kind: 'rails' },
   { name: 'clrty-mlx', path: 'clrty-mlx', kind: 'mlx' },
-];
-
-export const LIVE_PAGES = [
-  ['Create Payment Flow', '/create'],
-  ['Payment Success', '/create/success'],
-  ['SPARK.mis Docs', '/docs/spark.mis'],
-  ['CLRTY-1 Payments', '/docs/payments'],
-  ['Terminal Pay', '/docs/terminal-pay'],
-  ['SPARK PAY API', '/docs/api'],
-  ['Developer Hub', '/developer'],
-  ['Payment Links', '/links'],
-  ['Webhooks', '/webhooks'],
-  ['Payment Rails', '/rails'],
 ];
 
 export const CODE = {
@@ -200,6 +222,11 @@ schedule monthly {
         liquidity;
         cost;
 }`,
+  delegateMis: `delegate {
+    agent CommerceAI;
+    limit 1000 USDC;
+    expires 30 days;
+}`,
   jsSend: `import { Clrty } from "@clrty/sdk";
 
 const clrty = new Clrty({
@@ -211,6 +238,11 @@ const payment = await clrty.payments.send({
   recipient: "CLRTY_WALLET_ADDRESS",
   amount: 100,
   asset: "USDC",
+});`,
+  jsMemo: `await clrty.payments.send({
+  recipient: "wallet_address",
+  amount: 250,
+  asset: "USDC",
   memo: "Invoice #48291",
 });`,
   jsResponse: `{
@@ -220,11 +252,26 @@ const payment = await clrty.payments.send({
   "asset": "USDC",
   "tracking_protocol": "${PROTOCOL}"
 }`,
+  jsVerify: `const verified = await clrty.wallet.verify({
+  address: "CLRTY_ADDRESS",
+});
+// { "valid": true, "network": "CLRTY-1" }`,
+  jsSub: `await spark.subscription.createAuthority({
+  asset: "USDC",
+  limit: 50,
+  frequency: "monthly",
+});
+
+await spark.subscription.createPlan({
+  name: "Enterprise Pro",
+  price: 499,
+  interval: "monthly",
+});`,
   pyFunnel: `from spark_pay import ClarityPaymentFunnel
 
 funnel = ClarityPaymentFunnel(
     api_key="YOUR_KEY",
-    pool_address="0xCLRTY1PoolCoreGenesis9982",
+    pool_address="${POOL_LABEL}",
 )
 
 payment = funnel.create_onetime_link({
@@ -262,7 +309,7 @@ pay --version
   --memo "Invoice-49291"
 
 pay checkout create --amount 99 --currency USD
-# Checkout: https://pay.clarity-fintech.com/buy/{plink_id}`,
+# Checkout: ${LIVE.pay}/buy/{plink_id}`,
   agentJson: `{
   "agent": "commerce_agent",
   "limit": 500,

@@ -1,0 +1,599 @@
+{
+  "schema": "clrty.spark.mis_nano_docs/v1",
+  "protocol": "348d017e-610e-4754-a771-5a8918d3ed7c",
+  "tracer": "clrty_embedded_trace_v1",
+  "pool": "0x91ba6194e3d48017f1fC002407ebF8796Ec72f8f",
+  "chain_id": 1202,
+  "status": "fully_connected",
+  "live": {
+    "merchant": "https://exchange.clarity-fintech.com/merchant",
+    "sparkHost": "https://spark.clarity-fintech.com",
+    "pay": "https://pay.clarity-fintech.com",
+    "share": "https://pay.clarity.network",
+    "api": "https://api.clarity-fintech.com",
+    "github": "https://github.com/clarity-fintech/spark"
+  },
+  "pages": [
+    {
+      "label": "Create Payment Flow",
+      "path": "/create",
+      "url": "https://exchange.clarity-fintech.com/merchant/create"
+    },
+    {
+      "label": "Payment Success",
+      "path": "/create/success",
+      "url": "https://exchange.clarity-fintech.com/merchant/create/success"
+    },
+    {
+      "label": "SPARK.mis Docs",
+      "path": "/docs/spark.mis",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis"
+    },
+    {
+      "label": "SPARK.mis (alias)",
+      "path": "/docs/spark-mis",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark-mis"
+    },
+    {
+      "label": "CLRTY-1 Payments",
+      "path": "/docs/payments",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/payments"
+    },
+    {
+      "label": "Terminal Pay",
+      "path": "/docs/terminal-pay",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/terminal-pay"
+    },
+    {
+      "label": "SPARK PAY API",
+      "path": "/docs/api",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/api"
+    },
+    {
+      "label": "Developer Hub",
+      "path": "/developer",
+      "url": "https://exchange.clarity-fintech.com/merchant/developer"
+    },
+    {
+      "label": "Developer Docs",
+      "path": "/developer/docs",
+      "url": "https://exchange.clarity-fintech.com/merchant/developer/docs"
+    },
+    {
+      "label": "Payment Links",
+      "path": "/links",
+      "url": "https://exchange.clarity-fintech.com/merchant/links"
+    },
+    {
+      "label": "Webhooks",
+      "path": "/webhooks",
+      "url": "https://exchange.clarity-fintech.com/merchant/webhooks"
+    },
+    {
+      "label": "Payment Rails",
+      "path": "/rails",
+      "url": "https://exchange.clarity-fintech.com/merchant/rails"
+    },
+    {
+      "label": "Overview",
+      "path": "/",
+      "url": "https://exchange.clarity-fintech.com/merchant/"
+    }
+  ],
+  "section_anchors": [
+    {
+      "group": "SPARK.mis",
+      "id": "intro",
+      "label": "Introduction",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#intro"
+    },
+    {
+      "group": "SPARK.mis",
+      "id": "quickstart",
+      "label": "Getting Started",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#quickstart"
+    },
+    {
+      "group": "SPARK.mis",
+      "id": "language",
+      "label": "Language Reference",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#language"
+    },
+    {
+      "group": "SPARK.mis",
+      "id": "payments-mis",
+      "label": "Payments",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#payments-mis"
+    },
+    {
+      "group": "SPARK.mis",
+      "id": "conditional",
+      "label": "Conditional & Time",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#conditional"
+    },
+    {
+      "group": "SPARK.mis",
+      "id": "subscriptions-mis",
+      "label": "Subscriptions",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#subscriptions-mis"
+    },
+    {
+      "group": "SPARK.mis",
+      "id": "agents",
+      "label": "Agents",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#agents"
+    },
+    {
+      "group": "SPARK.mis",
+      "id": "checkout-mis",
+      "label": "Merchant Checkout",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#checkout-mis"
+    },
+    {
+      "group": "SPARK.mis",
+      "id": "routing-mis",
+      "label": "Routing & Engine",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#routing-mis"
+    },
+    {
+      "group": "SPARK.mis",
+      "id": "events",
+      "label": "Events & Webhooks",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#events"
+    },
+    {
+      "group": "SPARK.mis",
+      "id": "security",
+      "label": "Security",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#security"
+    },
+    {
+      "group": "SPARK.mis",
+      "id": "modules",
+      "label": "Modules",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#modules"
+    },
+    {
+      "group": "SPARK.mis",
+      "id": "testing",
+      "label": "Testing & Deploy",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#testing"
+    },
+    {
+      "group": "CLRTY-1 Payments",
+      "id": "how-payments-work",
+      "label": "How Payments Work",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#how-payments-work"
+    },
+    {
+      "group": "CLRTY-1 Payments",
+      "id": "interacting",
+      "label": "Interacting with CLRTY-1",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#interacting"
+    },
+    {
+      "group": "CLRTY-1 Payments",
+      "id": "send-payments",
+      "label": "Send Payments",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#send-payments"
+    },
+    {
+      "group": "CLRTY-1 Payments",
+      "id": "processing",
+      "label": "Payment Processing",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#processing"
+    },
+    {
+      "group": "CLRTY-1 Payments",
+      "id": "accept-payments",
+      "label": "Accept Payments",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#accept-payments"
+    },
+    {
+      "group": "CLRTY-1 Payments",
+      "id": "subscriptions",
+      "label": "Subscriptions",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#subscriptions"
+    },
+    {
+      "group": "CLRTY-1 Payments",
+      "id": "pay-sh",
+      "label": "With Pay.sh",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#pay-sh"
+    },
+    {
+      "group": "CLRTY-1 Payments",
+      "id": "advanced",
+      "label": "Advanced Payments",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#advanced"
+    },
+    {
+      "group": "CLRTY-1 Payments",
+      "id": "agentic",
+      "label": "Agentic Payments",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#agentic"
+    },
+    {
+      "group": "CLRTY-1 Payments",
+      "id": "devtools",
+      "label": "Developer Tools",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#devtools"
+    },
+    {
+      "group": "CLRTY-1 Payments",
+      "id": "production",
+      "label": "Production Readiness",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#production"
+    },
+    {
+      "group": "Terminal Pay",
+      "id": "terminal-intro",
+      "label": "Overview",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#terminal-intro"
+    },
+    {
+      "group": "Terminal Pay",
+      "id": "terminal-install",
+      "label": "Install",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#terminal-install"
+    },
+    {
+      "group": "Terminal Pay",
+      "id": "terminal-connect",
+      "label": "Connect & Networks",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#terminal-connect"
+    },
+    {
+      "group": "Terminal Pay",
+      "id": "terminal-wallet",
+      "label": "Wallet Management",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#terminal-wallet"
+    },
+    {
+      "group": "Terminal Pay",
+      "id": "terminal-send",
+      "label": "Send & Checkout",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#terminal-send"
+    },
+    {
+      "group": "Terminal Pay",
+      "id": "terminal-routing",
+      "label": "SPARK Routing",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#terminal-routing"
+    },
+    {
+      "group": "Terminal Pay",
+      "id": "terminal-merchant",
+      "label": "Merchant Ops",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#terminal-merchant"
+    },
+    {
+      "group": "Terminal Pay",
+      "id": "terminal-subs",
+      "label": "Subscriptions",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#terminal-subs"
+    },
+    {
+      "group": "Terminal Pay",
+      "id": "terminal-agents",
+      "label": "Agents & Contracts",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#terminal-agents"
+    },
+    {
+      "group": "Terminal Pay",
+      "id": "terminal-webhooks",
+      "label": "Webhooks & Enterprise",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#terminal-webhooks"
+    },
+    {
+      "group": "Terminal Pay",
+      "id": "terminal-prod",
+      "label": "Production Commands",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#terminal-prod"
+    },
+    {
+      "group": "Network & Fees",
+      "id": "fees-layers",
+      "label": "Fee Layers",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#fees-layers"
+    },
+    {
+      "group": "Network & Fees",
+      "id": "mlx",
+      "label": "MLX Fine-Tuning",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#mlx"
+    },
+    {
+      "group": "Network & Fees",
+      "id": "backlinks",
+      "label": "Repos & Docs",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#backlinks"
+    },
+    {
+      "group": "Network & Fees",
+      "id": "tracking",
+      "label": "Tracking Protocol",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#tracking"
+    },
+    {
+      "group": "Network & Fees",
+      "id": "live-links",
+      "label": "Live Pages",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#live-links"
+    },
+    {
+      "group": "SDKs & Live",
+      "id": "sdk-js",
+      "label": "JavaScript",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#sdk-js"
+    },
+    {
+      "group": "SDKs & Live",
+      "id": "sdk-py",
+      "label": "Python",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#sdk-py"
+    },
+    {
+      "group": "SDKs & Live",
+      "id": "api",
+      "label": "SPARK PAY API",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#api"
+    },
+    {
+      "group": "SDKs & Live",
+      "id": "examples",
+      "label": "Live Payment Probe",
+      "url": "https://exchange.clarity-fintech.com/merchant/docs/spark.mis#examples"
+    }
+  ],
+  "fee_layers": [
+    {
+      "layer": "spark.checkout",
+      "bps": 100,
+      "sink": "treasury:clrty-1"
+    },
+    {
+      "layer": "spark.platform_fee",
+      "bps": 100,
+      "sink": "treasury:clrty-1"
+    },
+    {
+      "layer": "spark.url_execution",
+      "bps": 100,
+      "sink": "treasury:clrty-1"
+    },
+    {
+      "layer": "payflow.subscription",
+      "bps": 50,
+      "sink": "treasury:clrty-1"
+    },
+    {
+      "layer": "payflow.api_payments",
+      "bps": 50,
+      "sink": "treasury:clrty-1"
+    },
+    {
+      "layer": "payflow.instant_settle",
+      "bps": 75,
+      "sink": "treasury:clrty-1"
+    },
+    {
+      "layer": "payflow.p2p_escrow",
+      "bps": 100,
+      "sink": "treasury:clrty-1"
+    },
+    {
+      "layer": "payflow.stablecoin",
+      "bps": 10,
+      "sink": "treasury:clrty-1"
+    }
+  ],
+  "nano_menu": [
+    {
+      "id": "spark-mis",
+      "label": "SPARK.mis",
+      "items": [
+        {
+          "id": "intro",
+          "label": "Introduction"
+        },
+        {
+          "id": "quickstart",
+          "label": "Getting Started"
+        },
+        {
+          "id": "language",
+          "label": "Language Reference"
+        },
+        {
+          "id": "payments-mis",
+          "label": "Payments"
+        },
+        {
+          "id": "conditional",
+          "label": "Conditional & Time"
+        },
+        {
+          "id": "subscriptions-mis",
+          "label": "Subscriptions"
+        },
+        {
+          "id": "agents",
+          "label": "Agents"
+        },
+        {
+          "id": "checkout-mis",
+          "label": "Merchant Checkout"
+        },
+        {
+          "id": "routing-mis",
+          "label": "Routing & Engine"
+        },
+        {
+          "id": "events",
+          "label": "Events & Webhooks"
+        },
+        {
+          "id": "security",
+          "label": "Security"
+        },
+        {
+          "id": "modules",
+          "label": "Modules"
+        },
+        {
+          "id": "testing",
+          "label": "Testing & Deploy"
+        }
+      ]
+    },
+    {
+      "id": "clrty1",
+      "label": "CLRTY-1 Payments",
+      "items": [
+        {
+          "id": "how-payments-work",
+          "label": "How Payments Work"
+        },
+        {
+          "id": "interacting",
+          "label": "Interacting with CLRTY-1"
+        },
+        {
+          "id": "send-payments",
+          "label": "Send Payments"
+        },
+        {
+          "id": "processing",
+          "label": "Payment Processing"
+        },
+        {
+          "id": "accept-payments",
+          "label": "Accept Payments"
+        },
+        {
+          "id": "subscriptions",
+          "label": "Subscriptions"
+        },
+        {
+          "id": "pay-sh",
+          "label": "With Pay.sh"
+        },
+        {
+          "id": "advanced",
+          "label": "Advanced Payments"
+        },
+        {
+          "id": "agentic",
+          "label": "Agentic Payments"
+        },
+        {
+          "id": "devtools",
+          "label": "Developer Tools"
+        },
+        {
+          "id": "production",
+          "label": "Production Readiness"
+        }
+      ]
+    },
+    {
+      "id": "terminal",
+      "label": "Terminal Pay",
+      "items": [
+        {
+          "id": "terminal-intro",
+          "label": "Overview"
+        },
+        {
+          "id": "terminal-install",
+          "label": "Install"
+        },
+        {
+          "id": "terminal-connect",
+          "label": "Connect & Networks"
+        },
+        {
+          "id": "terminal-wallet",
+          "label": "Wallet Management"
+        },
+        {
+          "id": "terminal-send",
+          "label": "Send & Checkout"
+        },
+        {
+          "id": "terminal-routing",
+          "label": "SPARK Routing"
+        },
+        {
+          "id": "terminal-merchant",
+          "label": "Merchant Ops"
+        },
+        {
+          "id": "terminal-subs",
+          "label": "Subscriptions"
+        },
+        {
+          "id": "terminal-agents",
+          "label": "Agents & Contracts"
+        },
+        {
+          "id": "terminal-webhooks",
+          "label": "Webhooks & Enterprise"
+        },
+        {
+          "id": "terminal-prod",
+          "label": "Production Commands"
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "label": "Network & Fees",
+      "items": [
+        {
+          "id": "fees-layers",
+          "label": "Fee Layers"
+        },
+        {
+          "id": "mlx",
+          "label": "MLX Fine-Tuning"
+        },
+        {
+          "id": "backlinks",
+          "label": "Repos & Docs"
+        },
+        {
+          "id": "tracking",
+          "label": "Tracking Protocol"
+        },
+        {
+          "id": "live-links",
+          "label": "Live Pages"
+        }
+      ]
+    },
+    {
+      "id": "sdks",
+      "label": "SDKs & Live",
+      "items": [
+        {
+          "id": "sdk-js",
+          "label": "JavaScript"
+        },
+        {
+          "id": "sdk-py",
+          "label": "Python"
+        },
+        {
+          "id": "api",
+          "label": "SPARK PAY API"
+        },
+        {
+          "id": "examples",
+          "label": "Live Payment Probe"
+        }
+      ]
+    }
+  ]
+}

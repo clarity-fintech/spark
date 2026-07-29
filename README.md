@@ -117,3 +117,9 @@ PYTHONPATH=python python3 -m unittest tests.test_terminal_pay_e2e -v
 
 Modules: `kernels/modules/*.mis` · Docs: `docs/SPARK_MIS.md`
 
+## Live SPARK.mis nano-menu (Tailwind + React)
+
+- Page: https://exchange.clarity-fintech.com/merchant/docs/spark.mis
+- Registry: `boot/spark_mis_nano_docs_live.json` (13 pages · 44 section anchors)
+- Protocol: `348d017e-610e-4754-a771-5a8918d3ed7c` (locked)
+
